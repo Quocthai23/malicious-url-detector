@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malicious URL Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { max-width: 700px; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card p-4 shadow-sm">
+            <h1 class="text-center mb-4">Kiểm Tra URL Độc Hại</h1>
+            <p class="text-center text-muted">Nhập (các) URL bạn muốn kiểm tra, mỗi URL trên một dòng riêng biệt.</p>
+
+            <!-- Điều hướng -->
+            <div class="d-flex justify-content-center mb-4">
+                <a href="/" class="btn btn-primary mx-2">Trang Chủ</a>
+                <a href="/results" class="btn btn-secondary mx-2">Xem Kết Quả</a>
+                <a href="/stats" class="btn btn-secondary mx-2">Thống Kê</a>
+            </div>
+            <hr>
+            
+            <!-- Form gửi nhiều URL thủ công -->
+            <h3 class="mt-4 mb-3">Gửi Nhiều URL Thủ Công</h3>
+            <form method="POST" action="/">
+                <div class="mb-3">
+                    <textarea name="urls" class="form-control form-control-lg" rows="6" placeholder="Dán các URL vào đây, mỗi URL một dòng. Ví dụ:&#10;https://google.com&#10;http://phishing.example.com/login" required></textarea>
+                </div>
+                <div class="d-grid gap-2 mb-4">
+                    <button class="btn btn-primary btn-lg" type="submit">Gửi URL thủ công</button>
+                </div>
+            </form>
+
+            <hr>
+
+            <!-- Form khởi chạy Web Crawler -->
+            <h3 class="mt-4 mb-3">Khởi Chạy Web Crawler</h3>
+            <form method="POST" action="/start_crawl">
+                <div class="mb-3">
+                    <label for="start_url" class="form-label">URL Bắt Đầu Crawl:</label>
+                    <input type="url" name="start_url" id="start_url" class="form-control" placeholder="https://vnexpress.net" required>
+                </div>
+                <div class="mb-3">
+                    <label for="max_depth" class="form-label">Độ sâu Crawl (0 = chỉ trang gốc, 1 = thêm liên kết cấp 1):</label>
+                    <input type="number" name="max_depth" id="max_depth" class="form-control" value="0" min="0" max="2">
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success btn-lg" type="submit">Bắt Đầu Crawl</button>
+                </div>
+            </form>
+
+            {% if message %}
+                <div class="alert alert-info mt-4" role="alert">
+                    {{ message }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

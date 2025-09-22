@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Phân Tích URL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta http-equiv="refresh" content="5"> <style>
+        body { background-color: #f8f9fa; }
+        .container { max-width: 900px; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card p-4 shadow-sm">
+            <h1 class="text-center mb-4">Kết Quả Phân Tích</h1>
+            <p class="text-center text-muted">Trang này sẽ tự động làm mới sau mỗi 5 giây. Kết quả mới nhất sẽ xuất hiện ở trên cùng.</p>
+
+            <div class="d-flex justify-content-center mb-4">
+                <a href="/" class="btn btn-primary mx-2">Trang Chủ</a>
+                <a href="/results" class="btn btn-secondary mx-2">Xem Kết Quả</a>
+                <a href="/stats" class="btn btn-secondary mx-2">Thống Kê</a>
+            </div>
+            <hr>
+            
+            {% if results %}
+                <ul class="list-group">
+                    {% for result in results %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ result.url }}</span>
+                            {% if result.prediction == 'benign' %}
+                                <span class="badge bg-success rounded-pill">{{ result.prediction | upper }}</span>
+                            {% else %}
+                                <span class="badge bg-danger rounded-pill">{{ result.prediction | upper }}</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    Chưa có kết quả nào. Vui lòng gửi một URL để kiểm tra hoặc chờ hệ thống xử lý.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
